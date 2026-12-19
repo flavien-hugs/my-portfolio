@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { projects } from '$lib/data/projects';
+	import { onlineLinks, projects } from '$lib/data/projects';
 	import { lang } from '$lib/i18n.svelte';
 
-	const liveProjects = projects.filter((p) => p.status === 'production');
+	const liveProjects = projects.filter((p) => onlineLinks(p).length > 0);
 </script>
 
 <div class="production-status-container flex w-full flex-col gap-6 py-2 transition-all">
@@ -24,7 +24,7 @@
 		<div class="ticker-track flex flex-col gap-4">
 			{#each [...liveProjects, ...liveProjects] as project, i (project.slug + i)}
 				<a
-					href={project.demo}
+					href={onlineLinks(project)[0].url}
 					target="_blank"
 					class="group -ml-4 flex w-fit items-center gap-8 rounded-xl px-4 py-3 transition-all hover:bg-zinc-900/40"
 				>

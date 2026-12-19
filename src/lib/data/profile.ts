@@ -1,6 +1,6 @@
 export const profile = {
 	name: 'Flavien HUGS',
-	role: 'Backend Engineer (Python)',
+	role: 'Software Engineer (Python)',
 	location: "Abidjan, Côte d'Ivoire",
 	email: 'flavienhugs@pm.me',
 	tagline:
