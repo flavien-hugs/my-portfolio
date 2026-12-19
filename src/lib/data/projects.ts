@@ -521,13 +521,11 @@ export const projects: Project[] = [
 		demos: [
 			{
 				label: { en: 'Admin console', fr: 'Console admin' },
-				url: 'https://admin-console.demo.likya.pro',
-				credentials: { username: 'admin@likay.pro', password: 'p@55word' }
+				url: 'https://admin-console.demo.likya.pro'
 			},
 			{
 				label: { en: 'Provider console', fr: 'Console prestataire' },
-				url: 'https://provider-console.demo.likya.pro',
-				credentials: { username: 'demo.provider@likya.pro', password: 'p@55word' }
+				url: 'https://provider-console.demo.likya.pro'
 			},
 			{
 				label: { en: 'Public website', fr: 'Site vitrine' },
@@ -567,13 +565,11 @@ export const projects: Project[] = [
 		demos: [
 			{
 				label: { en: 'Merchant space', fr: 'Espace marchand' },
-				url: 'https://marchandpayme.creantiq.com',
-				credentials: { username: 'demo3@demo.payme.test', password: 'password' }
+				url: 'https://marchandpayme.creantiq.com'
 			},
 			{
 				label: { en: 'Admin console', fr: 'Console admin' },
-				url: 'https://consolepayme.creantiq.com',
-				credentials: { username: 'admin@payme.app', password: 'p@55word' }
+				url: 'https://consolepayme.creantiq.com'
 			},
 			{
 				label: { en: 'Public website', fr: 'Site vitrine' },
