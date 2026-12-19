@@ -14,7 +14,7 @@
 	<title>flavien HUGS</title>
 	<meta
 		name="description"
-		content="Flavien HUGS — Backend Engineer specializing in Python, FastAPI, architecture and DevOps."
+		content="Flavien HUGS — Software Engineer specializing in Python, FastAPI, architecture and DevOps."
 	/>
 </svelte:head>
 

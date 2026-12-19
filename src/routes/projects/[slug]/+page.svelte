@@ -4,7 +4,8 @@
 	import Card from '$lib/components/ui/Card.svelte';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Breadcrumb from '$lib/components/ui/Breadcrumb.svelte';
-	import { projects } from '$lib/data/projects';
+	import ProjectGallery from '$lib/components/project/ProjectGallery.svelte';
+	import { onlineLinks, projects } from '$lib/data/projects';
 	import { lang } from '$lib/i18n.svelte';
 	import { page } from '$app/state';
 	import { base } from '$app/paths';
@@ -19,19 +20,18 @@
 				: lang.t(project.title.en, project.title.fr)
 			: 'Error'
 	);
-	const longDesc = $derived(
-		project
-			? typeof project.longDescription === 'string'
-				? project.longDescription
-				: lang.t(project.longDescription.en, project.longDescription.fr)
-			: ''
+	const description = $derived(
+		project ? lang.t(project.description.en, project.description.fr) : ''
 	);
+	const links = $derived(project ? onlineLinks(project) : []);
+
+	const label = 'font-mono text-[10px] tracking-[0.4em] text-zinc-500 uppercase';
 </script>
 
 <svelte:head>
 	<title>{project ? `${title} | flavien HUGS` : 'Project not found | flavien HUGS'}</title>
 	{#if project}
-		<meta name="description" content={longDesc} />
+		<meta name="description" content={description} />
 	{/if}
 </svelte:head>
 
@@ -45,121 +45,89 @@
 		/>
 		{#if project}
 			<h1 class="text-4xl font-bold">{title}</h1>
-			<p class="mt-4 max-w-2xl text-zinc-300">{longDesc}</p>
+			<p class="mt-4 max-w-3xl text-lg leading-relaxed text-zinc-200">{description}</p>
+			<p class="mt-4 max-w-3xl leading-relaxed text-zinc-400">
+				{lang.t(project.longDescription.en, project.longDescription.fr)}
+			</p>
 
-			<div class="mt-6 flex flex-wrap gap-2">
-				{#each project.stack as tech (tech)}
-					<Badge text={tech} />
+			<div class="mt-8 flex flex-wrap items-center gap-3">
+				{#each links as link (link.url)}
+					<Button href={link.url}>{lang.t(link.label.en, link.label.fr)} ↗</Button>
 				{/each}
+				{#if project.repo.private}
+					<span
+						class="inline-flex items-center gap-2 rounded-xl border border-dashed border-zinc-700 px-4 py-2 text-sm text-zinc-400"
+					>
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<rect x="4" y="11" width="16" height="10" rx="2" />
+							<path d="M8 11V7a4 4 0 0 1 8 0v4" />
+						</svg>
+						{lang.t('Private source code', 'Code source privé')}
+					</span>
+				{:else}
+					<Button href={project.repo.url} variant={links.length > 0 ? 'secondary' : 'primary'}>
+						{lang.t('Source code', 'Code source')} ↗
+					</Button>
+				{/if}
 			</div>
 
-			<div class="mt-8 flex gap-4">
-				{#if project.github}
-					<Button href={project.github}>GitHub</Button>
-				{/if}
-
-				{#if project.demo}
-					<Button href={project.demo} variant="secondary">Demo</Button>
-				{/if}
+			<div class="mt-12">
+				{#key project.slug}
+					<ProjectGallery {project} />
+				{/key}
 			</div>
 
-			{#if project.demos && project.demos.length > 0}
-				<div class="mt-12 border-t border-zinc-900 pt-10">
-					<h2 class="mb-6 font-mono text-[10px] tracking-[0.4em] text-zinc-600 uppercase">
-						{lang.t('Live environments', 'Environnements de démo')}
-					</h2>
-					<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						{#each project.demos as env (env.url)}
-							<Card>
-								<div class="flex items-start justify-between gap-3">
-									<h3 class="text-sm font-semibold text-white">
-										{lang.t(env.label.en, env.label.fr)}
-									</h3>
-									<a
-										href={env.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="shrink-0 font-mono text-[10px] tracking-[0.3em] text-zinc-400 uppercase transition hover:text-white"
-									>
-										{lang.t('Open', 'Ouvrir')} ↗
-									</a>
-								</div>
-								<p class="mt-1 truncate font-mono text-xs text-zinc-600">
-									{env.url.replace('https://', '')}
-								</p>
-								{#if env.credentials}
-									<dl class="mt-4 space-y-1.5 border-t border-zinc-900 pt-4 text-xs">
-										<div class="flex justify-between gap-3">
-											<dt class="text-zinc-600">{lang.t('Login', 'Identifiant')}</dt>
-											<dd class="font-mono text-zinc-300 select-all">{env.credentials.username}</dd>
-										</div>
-										<div class="flex justify-between gap-3">
-											<dt class="text-zinc-600">{lang.t('Password', 'Mot de passe')}</dt>
-											<dd class="font-mono text-zinc-300 select-all">{env.credentials.password}</dd>
-										</div>
-									</dl>
-								{/if}
-							</Card>
-						{/each}
-					</div>
-				</div>
-			{/if}
+			<div class="mt-14 border-l-2 border-emerald-500 pl-6">
+				<h2 class={label}>{lang.t('Added value', 'Valeur ajoutée')}</h2>
+				<p class="mt-3 max-w-3xl text-lg leading-relaxed text-zinc-200">
+					{lang.t(project.value.en, project.value.fr)}
+				</p>
+			</div>
 
-			<div class="mt-12 grid gap-6 md:grid-cols-2">
+			<div class="mt-14 grid gap-6 md:grid-cols-2">
 				<Card>
-					<h2 class="mb-4 font-mono text-[10px] tracking-[0.4em] text-zinc-600 uppercase">
-						{lang.t('Highlights', 'Points clés')}
-					</h2>
-					<ul class="space-y-3 text-sm text-zinc-400">
-						{#each project.highlights as item (item)}
+					<h2 class="mb-5 {label}">{lang.t('Features', 'Fonctionnalités')}</h2>
+					<ul class="space-y-3 text-sm leading-relaxed text-zinc-300">
+						{#each project.features as item (item.en)}
 							<li class="flex items-start gap-3">
-								<span class="mt-1 text-zinc-700">—</span>
-								<span>{typeof item === 'string' ? item : lang.t(item.en, item.fr)}</span>
+								<span class="text-emerald-500" aria-hidden="true">✓</span>
+								<span>{lang.t(item.en, item.fr)}</span>
 							</li>
 						{/each}
 					</ul>
 				</Card>
 
 				<Card>
-					<h2 class="mb-4 font-mono text-[10px] tracking-[0.4em] text-zinc-600 uppercase">
-						{lang.t('Architecture', 'Architecture')}
-					</h2>
-					<ul class="space-y-3 text-sm text-zinc-400">
-						{#each project.architecture as item (item)}
+					<h2 class="mb-5 {label}">{lang.t('Technical choices', 'Choix techniques')}</h2>
+					<ul class="space-y-3 text-sm leading-relaxed text-zinc-300">
+						{#each project.architecture as item (item.en)}
 							<li class="flex items-start gap-3">
-								<span class="mt-1 text-zinc-700">—</span>
-								<span>{typeof item === 'string' ? item : lang.t(item.en, item.fr)}</span>
+								<span class="text-zinc-500" aria-hidden="true">—</span>
+								<span>{lang.t(item.en, item.fr)}</span>
 							</li>
 						{/each}
 					</ul>
 				</Card>
 			</div>
 
-			{#if project.challenge && project.solution}
-				<div class="mt-20 border-t border-zinc-900 pt-12">
-					<h2 class="mb-10 text-2xl font-bold tracking-tight text-white uppercase">
-						{lang.t('Engineering Deep Dive', 'Analyse Technique')}
-					</h2>
-					<div class="grid gap-12 lg:grid-cols-2">
-						<div class="space-y-4">
-							<h3 class="font-mono text-[10px] tracking-[0.4em] text-zinc-600 uppercase">
-								{lang.t('The Challenge', 'Le Défi')}
-							</h3>
-							<p class="text-sm leading-relaxed font-light text-zinc-400 italic">
-								"{lang.t(project.challenge.en, project.challenge.fr)}"
-							</p>
-						</div>
-						<div class="space-y-4">
-							<h3 class="font-mono text-[10px] tracking-[0.4em] text-zinc-600 uppercase">
-								{lang.t('The Solution', 'La Solution')}
-							</h3>
-							<p class="text-sm leading-relaxed text-zinc-300">
-								{lang.t(project.solution.en, project.solution.fr)}
-							</p>
-						</div>
-					</div>
+			<div class="mt-14">
+				<h2 class={label}>{lang.t('Technologies used', 'Technologies utilisées')}</h2>
+				<div class="mt-5 flex flex-wrap gap-2">
+					{#each project.stack as tech (tech)}
+						<Badge text={tech} />
+					{/each}
 				</div>
-			{/if}
+			</div>
 		{:else}
 			<h1 class="text-3xl font-bold">{lang.t('Project not found', 'Projet introuvable')}</h1>
 			<p class="mt-4 text-zinc-400">

@@ -23,7 +23,7 @@
 			<h1 class="text-4xl leading-tight font-extrabold tracking-tight md:text-4xl lg:text-5xl">
 				{lang.t("Hi, I'm", 'Hello, je suis')}
 				{profile.name}. <br />
-				<span class="text-zinc-500">{lang.t('Backend Engineer', 'Ingénieur Backend')}</span>
+				<span class="text-zinc-500">{lang.t('Software Engineer', 'Ingénieur logiciel')}</span>
 			</h1>
 
 			<p class="max-w-xl text-lg leading-relaxed font-light text-zinc-400">
