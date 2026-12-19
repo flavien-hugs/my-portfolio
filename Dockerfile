@@ -36,6 +36,9 @@ RUN rm -rf /usr/share/nginx/html/*
 COPY --from=builder /app/build /usr/share/nginx/html
 RUN chmod -R 755 /usr/share/nginx/html
 
+# Configuration Nginx (routage des pages pré-générées, cache, en-têtes)
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+
 EXPOSE 80
 
 CMD ["nginx", "-g", "daemon off;"]
