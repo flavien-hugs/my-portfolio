@@ -7,8 +7,8 @@
 		{
 			cmd: 'whoami',
 			result: lang.t(
-				'Backend Engineer specializing in Python & Infrastructure.',
-				'Ingénieur Backend spécialisé en Python & Infrastructure.'
+				'Software Engineer specializing in Python & Infrastructure.',
+				'Ingénieur logiciel spécialisé en Python & Infrastructure.'
 			)
 		}
 	]);

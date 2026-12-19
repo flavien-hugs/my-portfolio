@@ -15,7 +15,14 @@
 	let sortMode = $state<SortMode>('random');
 	let randomSeed = $state(1);
 
-	const allTech = [...new Set(projects.flatMap((p) => p.stack))].sort();
+	// Only offer technologies that actually narrow the list: shared by at least
+	// two projects, but not by all of them.
+	const allTech = [...new Set(projects.flatMap((p) => p.stack))]
+		.filter((tech) => {
+			const count = projects.filter((p) => p.stack.includes(tech)).length;
+			return count > 1 && count < projects.length;
+		})
+		.sort((a, b) => a.localeCompare(b));
 
 	const filtered = $derived(
 		projects.filter((p) => selectedTech === 'All' || p.stack.includes(selectedTech))
@@ -184,15 +191,7 @@
 		<!-- Project grid -->
 		<div class="grid gap-5 py-10 sm:grid-cols-2 lg:grid-cols-3">
 			{#each visible as project, i (project.slug)}
-				<ProjectCard
-					index={i + 1}
-					slug={project.slug}
-					title={project.title}
-					description={project.description}
-					stack={project.stack}
-					github={project.github}
-					demo={project.demo}
-				/>
+				<ProjectCard index={i + 1} {project} />
 			{/each}
 		</div>
 

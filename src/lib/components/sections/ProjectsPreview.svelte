@@ -12,13 +12,7 @@
 
 	<div class="mt-12 grid gap-6 md:grid-cols-2">
 		{#each projects.filter((p) => p.featured) as project, i (project.slug)}
-			<ProjectCard
-				index={i + 1}
-				slug={project.slug}
-				title={project.title}
-				description={project.description}
-				stack={project.stack}
-			/>
+			<ProjectCard index={i + 1} {project} />
 		{/each}
 
 		<div
