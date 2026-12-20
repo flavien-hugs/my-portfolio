@@ -1,6 +1,6 @@
-# Modern Backend Engineer Portfolio
+# Modern Software Engineer Portfolio
 
-A high-performance, minimalist personal portfolio designed for backend engineers.
+A high-performance, minimalist personal portfolio designed for software engineers.
 Built with the latest tech stack focusing on clean architecture, technical density,
 and a premium developer aesthetic.
 
